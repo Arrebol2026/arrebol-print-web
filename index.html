@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ============================================================
+       PASO 1 · CABEZA (head): información para el navegador y Google
+       ============================================================ -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrebol Print · Imprenta y estampado</title>
+  <meta name="description" content="Telas de PVC, stickers, estampado DTF, tarjetas de presentación, flyers y merchandising. Pide tu cotización.">
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Nuestros estilos (colores, tamaños, ordenamiento) -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+  <!-- ============================================================
+       PASO 2 · MENÚ SUPERIOR
+       ============================================================ -->
+  <header class="menu">
+    <div class="contenedor menu__fila">
+      <a href="#inicio" class="marca">
+        <img src="img/logo.png" alt="" class="marca__logo">
+        <span class="marca__nombre">Arrebol Print</span>
+      </a>
+      <nav class="menu__enlaces" aria-label="Principal">
+        <a href="#productos">Productos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#cotizar" class="boton boton--naranjo">Pedir cotización</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         PASO 3 · PORTADA (lo primero que ve el cliente)
+         ============================================================ -->
+    <section id="inicio" class="portada">
+      <div class="contenedor portada__fila">
+        <div class="portada__texto">
+          <p class="etiqueta">Imprenta y estampado</p>
+          <h1>Le damos <span class="texto-degradado">color</span> a tu marca.</h1>
+          <p class="portada__bajada">Telas de PVC, stickers, estampados DTF, tarjetas de presentación, flyers y merchandising. Cuéntanos qué necesitas y te enviamos tu cotización.</p>
+          <div class="botones">
+            <a href="#cotizar" class="boton boton--naranjo">Pedir cotización</a>
+            <a href="#productos" class="boton boton--borde">Ver productos</a>
+          </div>
+        </div>
+
+        <!-- Para poner una foto real, reemplaza un <div class="foto …">…</div> por:
+             <img src="img/pendon.jpg" alt="Pendón de PVC impreso" class="foto"> -->
+        <div class="portada__fotos">
+          <div class="foto foto--naranjo">[Foto: pendón PVC]</div>
+          <div class="foto foto--oscura foto--baja">[Foto: polera DTF]</div>
+          <div class="foto foto--oscura foto--chica">[Foto: stickers]</div>
+          <div class="foto foto--clara foto--chica foto--baja">[Foto: tarjetas]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PASO 4 · CATÁLOGO DE PRODUCTOS
+         Cada <article> es una tarjeta. Para agregar un producto,
+         copia un <article> completo y cambia los textos.
+         data-producto = el nombre que se marcará en el formulario.
+         ============================================================ -->
+    <section id="productos" class="seccion">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <h2>Lo que imprimimos</h2>
+          <p>Elige un producto y pide tu cotización sin compromiso.</p>
+        </div>
+
+        <div class="productos">
+          <article class="producto">
+            <div class="producto__foto">[Foto: Telas de PVC]</div>
+            <div class="producto__info">
+              <h3>Telas de PVC</h3>
+              <p>Pendones, lienzos y letreros resistentes para interior y exterior.</p>
+              <a href="#cotizar" class="producto__cotizar" data-producto="Telas de PVC">Cotizar →</a>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="producto__foto">[Foto: Stickers]</div>
+            <div class="producto__info">
+              <h3>Stickers</h3>
+              <p>Adhesivos con tu logo o diseño, en el tamaño y forma que necesites.</p>
+              <a href="#cotizar" class="producto__cotizar" data-producto="Stickers">Cotizar →</a>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="producto__foto">[Foto: Estampado DTF]</div>
+            <div class="producto__info">
+              <h3>Estampado DTF</h3>
+              <p>Estampados a todo color sobre poleras, polerones, bolsas y más.</p>
+              <a href="#cotizar" class="producto__cotizar" data-producto="Estampado DTF">Cotizar →</a>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="producto__foto">[Foto: Tarjetas de presentación]</div>
+            <div class="producto__info">
+              <h3>Tarjetas de presentación</h3>
+              <p>Tarjetas para presentar tu marca con buena impresión.</p>
+              <a href="#cotizar" class="producto__cotizar" data-producto="Tarjetas de presentación">Cotizar →</a>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="producto__foto">[Foto: Flyers]</div>
+            <div class="producto__info">
+              <h3>Flyers</h3>
+              <p>Volantes para promociones, eventos y lanzamientos.</p>
+              <a href="#cotizar" class="producto__cotizar" data-producto="Flyers">Cotizar →</a>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="producto__foto">[Foto: Merchandising]</div>
+            <div class="producto__info">
+              <h3>Merchandising</h3>
+              <p>Tazas, gorros, bolsas y artículos personalizados con tu marca.</p>
+              <a href="#cotizar" class="producto__cotizar" data-producto="Merchandising">Cotizar →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PASO 5 · CÓMO FUNCIONA
+         ============================================================ -->
+    <section id="como-funciona" class="seccion seccion--crema">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <h2>Cómo funciona</h2>
+        </div>
+        <ol class="pasos">
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">1</span>
+            <h3>Cuéntanos tu idea</h3>
+            <p>Envíanos el producto, la cantidad y tu diseño (o la idea, si aún no lo tienes).</p>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">2</span>
+            <h3>Recibe tu cotización</h3>
+            <p>Te respondemos con precio y plazo de entrega en [TIEMPO DE RESPUESTA].</p>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">3</span>
+            <h3>Imprimimos y entregamos</h3>
+            <p>Retira en [TU DIRECCIÓN] o coordinamos el despacho.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PASO 6 · COTIZACIÓN
+         Al enviar, el formulario abre WhatsApp con el mensaje ya
+         escrito (lo hace js/main.js). No necesita servidor.
+         ============================================================ -->
+    <section id="cotizar" class="seccion">
+      <div class="contenedor cotizar">
+        <div class="cotizar__info">
+          <h2>Pide tu cotización</h2>
+          <p>Completa el formulario o escríbenos directo por WhatsApp.</p>
+          <a href="#" class="boton boton--oscuro" id="boton-whatsapp" target="_blank" rel="noopener">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            WhatsApp +56 9 6730 1488
+          </a>
+          <ul class="datos">
+            <li>Correo: <a href="mailto:arrebolprint@gmail.com">arrebolprint@gmail.com</a></li>
+            <li>Dirección: [TU DIRECCIÓN]</li>
+            <li>Horario: [TU HORARIO]</li>
+          </ul>
+        </div>
+
+        <form class="formulario" id="formulario">
+          <label>Nombre
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+          </label>
+          <label>Teléfono
+            <input type="tel" name="telefono" placeholder="+56 9 ..." required>
+          </label>
+          <label>Producto
+            <select name="producto" id="campo-producto">
+              <option>Telas de PVC</option>
+              <option>Stickers</option>
+              <option>Estampado DTF</option>
+              <option>Tarjetas de presentación</option>
+              <option>Flyers</option>
+              <option>Merchandising</option>
+            </select>
+          </label>
+          <label>Cantidad
+            <input type="text" name="cantidad" placeholder="Ej: 100 unidades" required>
+          </label>
+          <label class="ancho-completo">Cuéntanos más
+            <textarea name="detalle" rows="4" placeholder="Medidas, colores, fecha en que lo necesitas..."></textarea>
+          </label>
+          <button type="submit" class="boton boton--naranjo ancho-completo">Enviar solicitud por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       PASO 7 · PIE DE PÁGINA
+       ============================================================ -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span class="marca__nombre">Arrebol Print</span>
+      <span>Instagram <a href="https://instagram.com/">[@TU_CUENTA]</a> · © <span id="anio">2026</span> Arrebol Print</span>
+    </div>
+  </footer>
+
+  <!-- El JavaScript va al final para que la página cargue primero -->
+  <script src="js/main.js"></script>
+</body>
+</html>
