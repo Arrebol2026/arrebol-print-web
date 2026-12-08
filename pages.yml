@@ -1,0 +1,38 @@
+# Configuración del panel de administración (Pages CMS · pagescms.org)
+# Define qué puede editar Arrebol Print sin tocar código.
+
+media:
+  input: img
+  output: img
+
+content:
+  - name: sitio
+    label: Datos del sitio
+    type: file
+    path: sitio.json
+    fields:
+      - { name: titulo_inicio, label: "Título: inicio", type: string }
+      - { name: titulo_color, label: "Título: palabra en color", type: string }
+      - { name: titulo_final, label: "Título: final", type: string }
+      - { name: bajada, label: "Texto bajo el título", type: text }
+      - { name: whatsapp, label: "WhatsApp (solo números, ej: 56967301488)", type: string }
+      - { name: whatsapp_visible, label: "WhatsApp como se muestra (ej: +56 9 6730 1488)", type: string }
+      - { name: correo, label: "Correo", type: string }
+      - { name: direccion, label: "Dirección", type: string }
+      - { name: horario, label: "Horario", type: string }
+      - { name: tiempo_respuesta, label: "Tiempo de respuesta (ej: menos de 24 horas)", type: string }
+      - { name: instagram, label: "Usuario de Instagram (sin @)", type: string }
+      - { name: foto_portada_1, label: "Foto portada 1 (grande, arriba izquierda)", type: image }
+      - { name: foto_portada_2, label: "Foto portada 2", type: image }
+      - { name: foto_portada_3, label: "Foto portada 3", type: image }
+      - { name: foto_portada_4, label: "Foto portada 4", type: image }
+
+  - name: productos
+    label: Productos
+    type: file
+    path: productos.json
+    list: true
+    fields:
+      - { name: nombre, label: "Nombre", type: string }
+      - { name: descripcion, label: "Descripción", type: text }
+      - { name: foto, label: "Foto", type: image }

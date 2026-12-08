@@ -347,3 +347,33 @@ img.producto__foto { width: 100%; object-fit: cover; }
   .foto { height: 160px; }
   .foto--chica { height: 130px; }
 }
+
+/* ============ TEMA BLANCO (versión elegida) ============ */
+/* TEMA BLANCO: se carga después de estilos.css y cambia solo los fondos */
+:root {
+  --crema: #FFFFFF;
+  --crema-2: #FDF1EE;
+  --borde: #F1E2DD;
+}
+.menu { background: #FFFFFF; box-shadow: 0 1px 0 var(--borde); }
+.marca, .marca:hover, .marca__nombre { color: var(--oscuro); }
+.menu__enlaces a:not(.boton) { color: var(--oscuro); }
+.menu__enlaces a:not(.boton):hover { color: var(--naranjo-texto); }
+
+.portada { background: #FFFFFF; color: var(--oscuro); }
+.etiqueta { color: var(--naranjo-texto); }
+.portada__bajada { color: var(--texto-suave); }
+.boton--borde { border-color: #D9C9C3; color: var(--oscuro); }
+.boton--borde:hover { border-color: var(--rosa); color: var(--oscuro); }
+.foto--oscura { background: #FBE4DC; color: #8E2A45; }
+.foto--clara { background: #F4C3BE; }
+
+.producto { background: #FFFFFF; }
+.formulario input, .formulario select, .formulario textarea { background: #FFFFFF; }
+
+.pie { background: var(--crema-2); color: var(--texto-suave); border-top: 3px solid transparent; border-image: var(--degradado) 1; }
+.pie .marca__nombre { color: var(--oscuro); }
+.pie a { color: var(--naranjo-texto); }
+
+/* Foto real en la portada (la pone js/main.js) */
+.foto--imagen { background-size: cover; background-position: center; background-color: var(--crema-2); }

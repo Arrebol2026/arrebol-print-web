@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Nuestros estilos (colores, tamaños, ordenamiento) -->
-  <link rel="stylesheet" href="css/estilos.css">
-  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
   <header class="menu">
     <div class="contenedor menu__fila">
       <a href="#inicio" class="marca">
-        <img src="img/logo.png" alt="" class="marca__logo">
+        <img src="logo.png" alt="" class="marca__logo">
         <span class="marca__nombre">Arrebol Print</span>
       </a>
       <nav class="menu__enlaces" aria-label="Principal">
@@ -45,30 +45,29 @@
       <div class="contenedor portada__fila">
         <div class="portada__texto">
           <p class="etiqueta">Imprenta y estampado</p>
-          <h1>Le damos <span class="texto-degradado">color</span> a tu marca.</h1>
-          <p class="portada__bajada">Telas de PVC, stickers, estampados DTF, tarjetas de presentación, flyers y merchandising. Cuéntanos qué necesitas y te enviamos tu cotización.</p>
+          <h1><span data-campo="titulo_inicio">Le damos</span> <span class="texto-degradado" data-campo="titulo_color">color</span> <span data-campo="titulo_final">a tu marca.</span></h1>
+          <p class="portada__bajada" data-campo="bajada">Telas de PVC, stickers, estampados DTF, tarjetas de presentación, flyers y merchandising. Cuéntanos qué necesitas y te enviamos tu cotización.</p>
           <div class="botones">
             <a href="#cotizar" class="boton boton--naranjo">Pedir cotización</a>
             <a href="#productos" class="boton boton--borde">Ver productos</a>
           </div>
         </div>
 
-        <!-- Para poner una foto real, reemplaza un <div class="foto …">…</div> por:
-             <img src="img/pendon.jpg" alt="Pendón de PVC impreso" class="foto"> -->
+        <!-- Las fotos de la portada se cambian desde el panel (Datos del sitio) -->
         <div class="portada__fotos">
-          <div class="foto foto--naranjo">[Foto: pendón PVC]</div>
-          <div class="foto foto--oscura foto--baja">[Foto: polera DTF]</div>
-          <div class="foto foto--oscura foto--chica">[Foto: stickers]</div>
-          <div class="foto foto--clara foto--chica foto--baja">[Foto: tarjetas]</div>
+          <div class="foto foto--naranjo" data-foto="foto_portada_1">[Foto: pendón PVC]</div>
+          <div class="foto foto--oscura foto--baja" data-foto="foto_portada_2">[Foto: polera DTF]</div>
+          <div class="foto foto--oscura foto--chica" data-foto="foto_portada_3">[Foto: stickers]</div>
+          <div class="foto foto--clara foto--chica foto--baja" data-foto="foto_portada_4">[Foto: tarjetas]</div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
          PASO 4 · CATÁLOGO DE PRODUCTOS
-         Cada <article> es una tarjeta. Para agregar un producto,
-         copia un <article> completo y cambia los textos.
-         data-producto = el nombre que se marcará en el formulario.
+         Los productos se cargan desde contenido/productos.json
+         (editable en el panel de administración). Las tarjetas de
+         abajo son solo un respaldo si ese archivo no carga.
          ============================================================ -->
     <section id="productos" class="seccion">
       <div class="contenedor">
@@ -77,7 +76,7 @@
           <p>Elige un producto y pide tu cotización sin compromiso.</p>
         </div>
 
-        <div class="productos">
+        <div class="productos" id="lista-productos">
           <article class="producto">
             <div class="producto__foto">[Foto: Telas de PVC]</div>
             <div class="producto__info">
@@ -152,12 +151,12 @@
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">2</span>
             <h3>Recibe tu cotización</h3>
-            <p>Te respondemos con precio y plazo de entrega en [TIEMPO DE RESPUESTA].</p>
+            <p>Te respondemos con precio y plazo de entrega en <span data-campo="tiempo_respuesta">[TIEMPO DE RESPUESTA]</span>.</p>
           </li>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">3</span>
             <h3>Imprimimos y entregamos</h3>
-            <p>Retira en [TU DIRECCIÓN] o coordinamos el despacho.</p>
+            <p>Retira en <span data-campo="direccion">[TU DIRECCIÓN]</span> o coordinamos el despacho.</p>
           </li>
         </ol>
       </div>
@@ -166,7 +165,7 @@
     <!-- ============================================================
          PASO 6 · COTIZACIÓN
          Al enviar, el formulario abre WhatsApp con el mensaje ya
-         escrito (lo hace js/main.js). No necesita servidor.
+         escrito (lo hace main.js). No necesita servidor.
          ============================================================ -->
     <section id="cotizar" class="seccion">
       <div class="contenedor cotizar">
@@ -175,12 +174,12 @@
           <p>Completa el formulario o escríbenos directo por WhatsApp.</p>
           <a href="#" class="boton boton--oscuro" id="boton-whatsapp" target="_blank" rel="noopener">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
-            WhatsApp +56 9 6730 1488
+            WhatsApp <span data-campo="whatsapp_visible">+56 9 6730 1488</span>
           </a>
           <ul class="datos">
-            <li>Correo: <a href="mailto:arrebolprint@gmail.com">arrebolprint@gmail.com</a></li>
-            <li>Dirección: [TU DIRECCIÓN]</li>
-            <li>Horario: [TU HORARIO]</li>
+            <li>Correo: <a href="mailto:arrebolprint@gmail.com" id="enlace-correo" data-campo="correo">arrebolprint@gmail.com</a></li>
+            <li>Dirección: <span data-campo="direccion">[TU DIRECCIÓN]</span></li>
+            <li>Horario: <span data-campo="horario">[TU HORARIO]</span></li>
           </ul>
         </div>
 
@@ -219,11 +218,11 @@
   <footer class="pie">
     <div class="contenedor pie__fila">
       <span class="marca__nombre">Arrebol Print</span>
-      <span>Instagram <a href="https://instagram.com/">[@TU_CUENTA]</a> · © <span id="anio">2026</span> Arrebol Print</span>
+      <span><span id="bloque-instagram" hidden>Instagram <a href="https://instagram.com/" id="enlace-instagram" target="_blank" rel="noopener">@</a> · </span>© <span id="anio">2026</span> Arrebol Print</span>
     </div>
   </footer>
 
   <!-- El JavaScript va al final para que la página cargue primero -->
-  <script src="js/main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
