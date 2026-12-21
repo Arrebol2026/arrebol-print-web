@@ -2,7 +2,12 @@
   {
     "nombre": "Telas de PVC",
     "descripcion": "Pendones, lienzos y letreros resistentes para interior y exterior.",
-    "foto": "img/tela.jpeg"
+    "foto": "img/tela.jpeg",
+    "fotos": [
+      "img/tela roller.jpeg",
+      "img/tela.jpeg",
+      "img/paloma.jpeg"
+    ]
   },
   {
     "nombre": "Stickers",
