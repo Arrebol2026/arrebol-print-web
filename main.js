@@ -66,6 +66,55 @@ function actualizarBotonWhatsApp() {
 }
 
 // ---------- 2) Productos ----------
+// Fotos de un producto: "foto" es la principal y "fotos" son las adicionales.
+// Con una sola foto se muestra fija; con dos o más, se arma un carrusel.
+function crearFotos(p) {
+  const rutas = [].concat(p.foto || [], p.fotos || []).filter(function (ruta, i, todas) {
+    return ruta && todas.indexOf(ruta) === i; // sin vacías ni repetidas
+  });
+  if (rutas.length === 0) {
+    return crear('div', 'producto__foto', '[Foto: ' + p.nombre + ']');
+  }
+
+  const imagenes = rutas.map(function (ruta, i) {
+    const img = crear('img', 'producto__foto');
+    img.loading = 'lazy';
+    img.alt = p.nombre + (rutas.length > 1 ? ' (foto ' + (i + 1) + ' de ' + rutas.length + ')' : '');
+    img.src = ruta;
+    return img;
+  });
+  if (imagenes.length === 1) return imagenes[0];
+
+  const carrusel = crear('div', 'carrusel');
+  const pista = crear('div', 'carrusel__pista');
+  pista.tabIndex = 0;
+  pista.setAttribute('role', 'group');
+  pista.setAttribute('aria-label', 'Fotos de ' + p.nombre);
+  imagenes.forEach(function (img) { pista.appendChild(img); });
+  carrusel.appendChild(pista);
+
+  const contador = crear('span', 'carrusel__contador', '1 / ' + imagenes.length);
+  function actual() {
+    return pista.clientWidth ? Math.round(pista.scrollLeft / pista.clientWidth) : 0;
+  }
+  function mover(paso) {
+    const destino = (actual() + paso + imagenes.length) % imagenes.length;
+    pista.scrollTo({ left: destino * pista.clientWidth, behavior: 'smooth' });
+  }
+  [['anterior', '‹', -1, 'Foto anterior'], ['siguiente', '›', 1, 'Foto siguiente']].forEach(function (b) {
+    const boton = crear('button', 'carrusel__flecha carrusel__flecha--' + b[0], b[1]);
+    boton.type = 'button';
+    boton.setAttribute('aria-label', b[3] + ' de ' + p.nombre);
+    boton.addEventListener('click', function () { mover(b[2]); });
+    carrusel.appendChild(boton);
+  });
+  pista.addEventListener('scroll', function () {
+    contador.textContent = (actual() + 1) + ' / ' + imagenes.length;
+  });
+  carrusel.appendChild(contador);
+  return carrusel;
+}
+
 function aplicarProductos(productos) {
   if (!Array.isArray(productos) || productos.length === 0) return;
 
@@ -79,15 +128,7 @@ function aplicarProductos(productos) {
 
     // Tarjeta
     const tarjeta = crear('article', 'producto');
-    if (p.foto) {
-      const img = crear('img', 'producto__foto');
-      img.src = p.foto;
-      img.alt = p.nombre;
-      img.loading = 'lazy';
-      tarjeta.appendChild(img);
-    } else {
-      tarjeta.appendChild(crear('div', 'producto__foto', '[Foto: ' + p.nombre + ']'));
-    }
+    tarjeta.appendChild(crearFotos(p));
     const info = crear('div', 'producto__info');
     info.appendChild(crear('h3', '', p.nombre));
     info.appendChild(crear('p', '', p.descripcion || ''));
