@@ -3,7 +3,7 @@
     "nombre": "Telas de PVC",
     "descripcion": "Pendones, lienzos y letreros para tu negocio resistentes para interior y exterior.",
     "fotos": [
-      "img/WhatsApp Image 2026-12-22 at 14.03.58 (2).jpeg",
+      "img/paloma.jpeg",
       "img/WhatsApp Image 2026-12-22 at 14.03.58 (5).jpeg",
       "img/WhatsApp Image 2026-12-22 at 14.03.58.jpeg"
     ],
@@ -17,13 +17,25 @@
         "foto": "img/WhatsApp Image 2026-12-22 at 14.03.58 (5).jpeg",
         "titulo": "Letreros",
         "descripcion": "- Letreros 150x100 cm.\n-Letreros 200x 100 cm."
+      },
+      {
+        "foto": "img/WhatsApp Image 2026-12-22 at 14.03.58.jpeg",
+        "titulo": "Pendón roller",
+        "descripcion": "Roller de 80x200 cm."
       }
     ]
   },
   {
     "nombre": "Stickers",
     "descripcion": "Adhesivos con tu logo o diseño, en el tamaño y forma que necesites.",
-    "foto": "img/WhatsApp Image 2026-12-22 at 14.03.58 (4).jpeg"
+    "foto": "img/WhatsApp Image 2026-12-22 at 14.03.58 (4).jpeg",
+    "trabajos": [
+      {
+        "foto": "img/WhatsApp Image 2026-12-22 at 14.03.58 (4).jpeg",
+        "titulo": "Stickers para tu marca",
+        "descripcion": "Con tu logo, para envases, bolsas y despachos."
+      }
+    ]
   },
   {
     "nombre": "Estampado DTF",
@@ -34,6 +46,13 @@
     "descripcion": "Tarjetas para presentar tu marca con buena impresión.",
     "fotos": [
       "img/WhatsApp Image 2026-12-22 at 14.07.54.jpeg"
+    ],
+    "trabajos": [
+      {
+        "foto": "img/WhatsApp Image 2026-12-22 at 14.07.54.jpeg",
+        "titulo": "Tarjetas de presentación",
+        "descripcion": "Con tu logo, servicios y datos de contacto."
+      }
     ]
   },
   {
@@ -58,7 +77,12 @@
       {
         "foto": "img/WhatsApp Image 2026-12-22 at 14.03.58 (3).jpeg",
         "titulo": "Recuerdos",
-        "descripcion": "Personaliza"
+        "descripcion": "Diseños personalizados para graduaciones y eventos."
+      },
+      {
+        "foto": "img/WhatsApp Image 2026-12-22 at 14.07.54 (2).jpeg",
+        "titulo": "Vinilo decorativo",
+        "descripcion": "Para espejos y vitrinas de matrimonios, eventos o negocios."
       }
     ]
   }
