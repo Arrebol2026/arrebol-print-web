@@ -35,3 +35,4 @@ content:
       - { name: descripcion, label: "Descripción", type: text }
       - { name: foto, label: "Foto", type: image }
       - { name: fotos, label: "Más fotos", type: image, options: { multiple: true } }
+      - { name: trabajos, label: "Trabajos (foto y descripción)", type: object, list: true, fields: [ { name: foto, label: "Foto", type: image }, { name: titulo, label: "Título", type: string }, { name: descripcion, label: "Descripción corta", type: text } ] }
