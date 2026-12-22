@@ -69,7 +69,11 @@ function actualizarBotonWhatsApp() {
 // Fotos de un producto: "foto" es la principal y "fotos" son las adicionales.
 // Con una sola foto se muestra fija; con dos o más, se arma un carrusel.
 function crearFotos(p) {
-  const rutas = [].concat(p.foto || [], p.fotos || []).filter(function (ruta, i, todas) {
+  let candidatas = [].concat(p.foto || [], p.fotos || []);
+  if (candidatas.length === 0) { // sin fotos propias: usa las de sus trabajos
+    candidatas = [].concat(p.trabajos || []).map(function (t) { return t && t.foto; });
+  }
+  const rutas = candidatas.filter(function (ruta, i, todas) {
     return ruta && todas.indexOf(ruta) === i; // sin vacías ni repetidas
   });
   if (rutas.length === 0) {
@@ -115,6 +119,73 @@ function crearFotos(p) {
   return carrusel;
 }
 
+// Listado de trabajos de un producto: primero los que tienen descripción
+// ("trabajos" en el panel) y después las demás fotos del producto.
+function listarTrabajos(p) {
+  const lista = [].concat(p.trabajos || []).filter(function (t) { return t && t.foto; });
+  const usadas = lista.map(function (t) { return t.foto; });
+  [].concat(p.foto || [], p.fotos || []).forEach(function (ruta) {
+    if (ruta && usadas.indexOf(ruta) === -1) {
+      usadas.push(ruta);
+      lista.push({ foto: ruta });
+    }
+  });
+  return lista;
+}
+
+// Ventana con el listado de trabajos
+function abrirGaleria(p, trabajos) {
+  const ventana = crear('dialog', 'galeria');
+  ventana.setAttribute('aria-label', 'Trabajos de ' + p.nombre);
+
+  const cabecera = crear('div', 'galeria__cabecera');
+  cabecera.appendChild(crear('h2', '', p.nombre));
+  const cerrar = crear('button', 'galeria__cerrar', '×');
+  cerrar.type = 'button';
+  cerrar.setAttribute('aria-label', 'Cerrar');
+  cerrar.addEventListener('click', function () { ventana.close(); });
+  cabecera.appendChild(cerrar);
+  ventana.appendChild(cabecera);
+
+  const lista = crear('div', 'galeria__lista');
+  trabajos.forEach(function (t, i) {
+    const item = crear('figure', 'galeria__item');
+    const img = crear('img', 'galeria__foto');
+    img.loading = 'lazy';
+    img.alt = t.titulo || p.nombre + ' (foto ' + (i + 1) + ')';
+    img.src = t.foto;
+    item.appendChild(img);
+    if (t.titulo || t.descripcion) {
+      const texto = crear('figcaption', 'galeria__texto');
+      if (t.titulo) texto.appendChild(crear('strong', '', t.titulo));
+      if (t.descripcion) texto.appendChild(crear('span', '', t.descripcion));
+      item.appendChild(texto);
+    }
+    lista.appendChild(item);
+  });
+  ventana.appendChild(lista);
+
+  const pie = crear('div', 'galeria__pie');
+  const cotizar = crear('a', 'boton boton--naranjo', 'Cotizar ' + p.nombre);
+  cotizar.href = '#cotizar';
+  cotizar.addEventListener('click', function () {
+    document.getElementById('campo-producto').value = p.nombre;
+    ventana.close();
+  });
+  pie.appendChild(cotizar);
+  ventana.appendChild(pie);
+
+  // Se cierra con la X, con Escape o pinchando afuera
+  ventana.addEventListener('click', function (e) { if (e.target === ventana) ventana.close(); });
+  ventana.addEventListener('close', function () {
+    document.body.classList.remove('sin-scroll');
+    ventana.remove();
+  });
+  document.body.appendChild(ventana);
+  document.body.classList.add('sin-scroll');
+  ventana.showModal();
+}
+
 function aplicarProductos(productos) {
   if (!Array.isArray(productos) || productos.length === 0) return;
 
@@ -128,14 +199,30 @@ function aplicarProductos(productos) {
 
     // Tarjeta
     const tarjeta = crear('article', 'producto');
-    tarjeta.appendChild(crearFotos(p));
+    const fotos = crearFotos(p);
+    const trabajos = listarTrabajos(p);
+    tarjeta.appendChild(fotos);
     const info = crear('div', 'producto__info');
     info.appendChild(crear('h3', '', p.nombre));
     info.appendChild(crear('p', '', p.descripcion || ''));
     const cotizar = crear('a', 'producto__cotizar', 'Cotizar →');
     cotizar.href = '#cotizar';
     cotizar.dataset.producto = p.nombre;
-    info.appendChild(cotizar);
+    const acciones = crear('div', 'producto__acciones');
+    if (trabajos.length > 0) {
+      const ver = crear('button', 'producto__ver', 'Ver trabajos');
+      ver.type = 'button';
+      ver.setAttribute('aria-label', 'Ver trabajos de ' + p.nombre);
+      ver.addEventListener('click', function () { abrirGaleria(p, trabajos); });
+      acciones.appendChild(ver);
+      // Pinchar la foto también abre el listado (las flechas siguen pasando fotos)
+      fotos.classList.add('producto__foto--abre');
+      fotos.addEventListener('click', function (e) {
+        if (!e.target.closest('.carrusel__flecha')) abrirGaleria(p, trabajos);
+      });
+    }
+    acciones.appendChild(cotizar);
+    info.appendChild(acciones);
     tarjeta.appendChild(info);
     lista.appendChild(tarjeta);
 
