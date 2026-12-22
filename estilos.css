@@ -418,4 +418,6 @@ img.producto__foto { width: 100%; object-fit: cover; }
   background: rgba(28, 23, 20, .7);
   color: #fff;
   font-size: 12px;
-}
+}/* Fotos de productos completas, sin recortar */
+.producto__foto { height: 340px; }
+img.producto__foto { object-fit: contain; }
