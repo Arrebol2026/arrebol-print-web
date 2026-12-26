@@ -6,8 +6,65 @@
        ============================================================ -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arrebol Print · Imprenta y estampado</title>
-  <meta name="description" content="Telas de PVC, stickers, estampado DTF, tarjetas de presentación, flyers y merchandising. Pide tu cotización.">
+  <title>Arrebol Print · Imprenta y estampado en La Florida, Santiago</title>
+  <meta name="description" content="Imprenta en La Florida, Santiago: pendones y letreros en tela PVC, stickers, estampado DTF, tarjetas de presentación, flyers y merchandising. Cotiza por WhatsApp.">
+  <link rel="canonical" href="https://arrebolprint.cl/">
+
+  <!-- Cómo se ve el enlace al compartirlo en WhatsApp, Instagram o Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Arrebol Print">
+  <meta property="og:title" content="Arrebol Print · Imprenta y estampado en La Florida, Santiago">
+  <meta property="og:description" content="Imprenta en La Florida, Santiago: pendones y letreros en tela PVC, stickers, estampado DTF, tarjetas de presentación, flyers y merchandising. Cotiza por WhatsApp.">
+  <meta property="og:url" content="https://arrebolprint.cl/">
+  <meta property="og:image" content="https://arrebolprint.cl/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Datos del negocio para Google (si cambia el horario, cámbialo aquí también) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Arrebol Print",
+  "description": "Imprenta en La Florida, Santiago: pendones y letreros en tela PVC, stickers, estampado DTF, tarjetas de presentación, flyers y merchandising. Cotiza por WhatsApp.",
+  "url": "https://arrebolprint.cl/",
+  "logo": "https://arrebolprint.cl/logo.png",
+  "image": "https://arrebolprint.cl/compartir.jpg",
+  "telephone": "+56967301488",
+  "email": "arrebolprint@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "La Florida",
+    "addressRegion": "Región Metropolitana",
+    "addressCountry": "CL"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "13:00"
+    }
+  ],
+  "sameAs": [
+    "https://instagram.com/arrebol_print"
+  ]
+}
+  </script>
 
   <!-- Tipografías de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +73,7 @@
 
   <!-- Nuestros estilos (colores, tamaños, ordenamiento) -->
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="mejoras.css">
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
@@ -26,7 +84,7 @@
   <header class="menu">
     <div class="contenedor menu__fila">
       <a href="#inicio" class="marca">
-        <img src="logo.png" alt="" class="marca__logo">
+        <img src="logo.png" alt="" width="52" height="52" class="marca__logo">
         <span class="marca__nombre">Arrebol Print</span>
       </a>
       <nav class="menu__enlaces" aria-label="Principal">
@@ -51,21 +109,25 @@
             <a href="#cotizar" class="boton boton--naranjo">Pedir cotización</a>
             <a href="#productos" class="boton boton--borde">Ver productos</a>
           </div>
+          <ul class="confianza">
+            <li><strong>Cotización en <span data-campo="tiempo_respuesta">90 min</span></strong></li>
+            <li>Retiro en <span data-campo="direccion">La Florida</span> o despacho</li>
+          </ul>
         </div>
 
         <!-- Las fotos de la portada se cambian desde el panel (Datos del sitio) -->
         <div class="portada__fotos">
-          <div class="foto foto--naranjo" data-foto="foto_portada_1">[Foto: pendón PVC]</div>
-          <div class="foto foto--oscura foto--baja" data-foto="foto_portada_2">[Foto: polera DTF]</div>
-          <div class="foto foto--oscura foto--chica" data-foto="foto_portada_3">[Foto: stickers]</div>
-          <div class="foto foto--clara foto--chica foto--baja" data-foto="foto_portada_4">[Foto: tarjetas]</div>
+          <div class="foto foto--naranjo" data-foto="foto_portada_1"></div>
+          <div class="foto foto--baja ilustracion" data-foto="foto_portada_2"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Estampado en poleras"><path d="M38 14 14 28l10 22 12-6v62h48V44l12 6 10-22-24-14c-4 10-40 10-44 0z"/><circle cx="60" cy="62" r="13"/></svg></div>
+          <div class="foto foto--oscura foto--chica" data-foto="foto_portada_3"></div>
+          <div class="foto foto--clara foto--chica foto--baja" data-foto="foto_portada_4"></div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
          PASO 4 · CATÁLOGO DE PRODUCTOS
-         Los productos se cargan desde contenido/productos.json
+         Los productos se cargan desde productos.json
          (editable en el panel de administración). Las tarjetas de
          abajo son solo un respaldo si ese archivo no carga.
          ============================================================ -->
@@ -78,7 +140,7 @@
 
         <div class="productos" id="lista-productos">
           <article class="producto">
-            <div class="producto__foto">[Foto: Telas de PVC]</div>
+            <div class="producto__foto ilustracion"></div>
             <div class="producto__info">
               <h3>Telas de PVC</h3>
               <p>Pendones, lienzos y letreros resistentes para interior y exterior.</p>
@@ -87,7 +149,7 @@
           </article>
 
           <article class="producto">
-            <div class="producto__foto">[Foto: Stickers]</div>
+            <div class="producto__foto ilustracion"></div>
             <div class="producto__info">
               <h3>Stickers</h3>
               <p>Adhesivos con tu logo o diseño, en el tamaño y forma que necesites.</p>
@@ -96,7 +158,7 @@
           </article>
 
           <article class="producto">
-            <div class="producto__foto">[Foto: Estampado DTF]</div>
+            <div class="producto__foto ilustracion"></div>
             <div class="producto__info">
               <h3>Estampado DTF</h3>
               <p>Estampados a todo color sobre poleras, polerones, bolsas y más.</p>
@@ -105,7 +167,7 @@
           </article>
 
           <article class="producto">
-            <div class="producto__foto">[Foto: Tarjetas de presentación]</div>
+            <div class="producto__foto ilustracion"></div>
             <div class="producto__info">
               <h3>Tarjetas de presentación</h3>
               <p>Tarjetas para presentar tu marca con buena impresión.</p>
@@ -114,7 +176,7 @@
           </article>
 
           <article class="producto">
-            <div class="producto__foto">[Foto: Flyers]</div>
+            <div class="producto__foto ilustracion"></div>
             <div class="producto__info">
               <h3>Flyers</h3>
               <p>Volantes para promociones, eventos y lanzamientos.</p>
@@ -123,7 +185,7 @@
           </article>
 
           <article class="producto">
-            <div class="producto__foto">[Foto: Merchandising]</div>
+            <div class="producto__foto ilustracion"></div>
             <div class="producto__info">
               <h3>Merchandising</h3>
               <p>Tazas, gorros, bolsas y artículos personalizados con tu marca.</p>
@@ -151,12 +213,12 @@
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">2</span>
             <h3>Recibe tu cotización</h3>
-            <p>Te respondemos con precio y plazo de entrega en <span data-campo="tiempo_respuesta">[TIEMPO DE RESPUESTA]</span>.</p>
+            <p>Te respondemos con precio y plazo de entrega en <span data-campo="tiempo_respuesta">90 min</span>.</p>
           </li>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">3</span>
             <h3>Imprimimos y entregamos</h3>
-            <p>Retira en <span data-campo="direccion">[TU DIRECCIÓN]</span> o coordinamos el despacho.</p>
+            <p>Retira en <span data-campo="direccion">La Florida</span> o coordinamos el despacho.</p>
           </li>
         </ol>
       </div>
@@ -165,48 +227,51 @@
     <!-- ============================================================
          PASO 6 · COTIZACIÓN
          Al enviar, el formulario abre WhatsApp con el mensaje ya
-         escrito (lo hace main.js). No necesita servidor.
+         escrito (lo hace js/main.js). No necesita servidor.
          ============================================================ -->
     <section id="cotizar" class="seccion">
       <div class="contenedor cotizar">
         <div class="cotizar__info">
           <h2>Pide tu cotización</h2>
           <p>Completa el formulario o escríbenos directo por WhatsApp.</p>
-          <a href="#" class="boton boton--oscuro" id="boton-whatsapp" target="_blank" rel="noopener">
+          <a href="https://wa.me/56967301488?text=%C2%A1Hola%20Arrebol%20Print!%20Quiero%20hacer%20una%20consulta." class="boton boton--oscuro enlace-whatsapp" id="boton-whatsapp" target="_blank" rel="noopener">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
             WhatsApp <span data-campo="whatsapp_visible">+56 9 6730 1488</span>
           </a>
           <ul class="datos">
             <li>Correo: <a href="mailto:arrebolprint@gmail.com" id="enlace-correo" data-campo="correo">arrebolprint@gmail.com</a></li>
-            <li>Dirección: <span data-campo="direccion">[TU DIRECCIÓN]</span></li>
-            <li>Horario: <span data-campo="horario">[TU HORARIO]</span></li>
+            <li>Dirección: <span data-campo="direccion">La Florida</span></li>
+            <li>Horario: <span data-campo="horario">L-V 09:00 - 18:00/ S 09:00 - 13:00</span></li>
           </ul>
         </div>
 
         <form class="formulario" id="formulario">
           <label>Nombre
-            <input type="text" name="nombre" placeholder="Tu nombre" required>
+            <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
           </label>
-          <label>Teléfono
-            <input type="tel" name="telefono" placeholder="+56 9 ..." required>
+          <label><span>Teléfono <span class="opcional">(opcional)</span></span>
+            <input type="tel" name="telefono" placeholder="+56 9 ..." autocomplete="tel">
           </label>
           <label>Producto
-            <select name="producto" id="campo-producto">
+            <select name="producto" id="campo-producto" required>
+              <option value="" disabled selected>Elige un producto</option>
               <option>Telas de PVC</option>
               <option>Stickers</option>
               <option>Estampado DTF</option>
               <option>Tarjetas de presentación</option>
               <option>Flyers</option>
               <option>Merchandising</option>
+              <option>Otro</option>
             </select>
           </label>
           <label>Cantidad
             <input type="text" name="cantidad" placeholder="Ej: 100 unidades" required>
           </label>
           <label class="ancho-completo">Cuéntanos más
-            <textarea name="detalle" rows="4" placeholder="Medidas, colores, fecha en que lo necesitas..."></textarea>
+            <textarea id="campo-detalle" name="detalle" rows="4" placeholder="Medidas, colores, fecha en que lo necesitas..."></textarea>
           </label>
           <button type="submit" class="boton boton--naranjo ancho-completo">Enviar solicitud por WhatsApp</button>
+          <p class="formulario__nota ancho-completo">Se abrirá WhatsApp con tu mensaje listo. Ahí puedes adjuntar tu diseño o logo.</p>
         </form>
       </div>
     </section>
@@ -221,6 +286,9 @@
       <span><span id="bloque-instagram" hidden>Instagram <a href="https://instagram.com/" id="enlace-instagram" target="_blank" rel="noopener">@</a> · </span>© <span id="anio">2026</span> Arrebol Print</span>
     </div>
   </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/56967301488?text=%C2%A1Hola%20Arrebol%20Print!%20Quiero%20hacer%20una%20consulta." class="flotante enlace-whatsapp" id="flotante" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> WhatsApp</a>
 
   <!-- El JavaScript va al final para que la página cargue primero -->
   <script src="main.js"></script>
