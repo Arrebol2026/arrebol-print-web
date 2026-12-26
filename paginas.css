@@ -1,0 +1,32 @@
+/* ARREBOL PRINT · Páginas de producto (pendones, stickers, estampado DTF, merchandising) */
+.ruta { font-size: 14px; color: var(--texto-suave); }
+.portada h1 { font-size: clamp(38px, 5vw, 58px); text-wrap: balance; }
+.hero-caja { flex: 1 1 360px; min-width: 0; }
+.hero-foto { width: 100%; height: 440px; border-radius: 24px; object-fit: contain; background-color: var(--crema-2); }
+.hero-foto.ilustracion { display: flex; align-items: center; justify-content: center; }
+.titulo-seccion { max-width: 720px; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; }
+.opciones h3 { font-size: 21px; margin-bottom: 10px; }
+.opciones p, .suave { color: var(--texto-suave); }
+.trabajos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.trabajo { margin: 0; max-width: 560px; border: 1px solid var(--borde); border-radius: 20px; overflow: hidden; }
+.trabajo img { width: 100%; height: 340px; object-fit: contain; background: var(--crema-2); }
+.trabajo figcaption { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; }
+.trabajo span { color: var(--texto-suave); font-size: 15px; white-space: pre-line; }
+.seccion--sigue { padding-top: 0; }
+.dos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 56px; }
+.dos h2, .seccion--otros h2 { font-size: clamp(27px, 3.4vw, 34px); margin-bottom: 20px; }
+.pide { margin: 0 0 20px; padding-left: 20px; }
+.pide li { padding: 5px 0; }
+.pide li::marker { color: var(--rosa); }
+details { border-bottom: 1px solid var(--borde); }
+summary { padding: 16px 0; font-weight: 600; cursor: pointer; }
+details p { padding: 0 0 18px; color: var(--texto-suave); }
+.seccion--otros { padding: 64px 0; }
+.otros { display: flex; flex-wrap: wrap; gap: 12px; }
+.otros a { padding: 12px 20px; border: 1.5px solid #D9C9C3; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.otros a:hover { border-color: var(--rosa); }
+@media (max-width: 760px) {
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .hero-foto { height: 300px; }
+}

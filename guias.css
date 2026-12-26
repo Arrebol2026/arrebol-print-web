@@ -1,0 +1,5 @@
+/* Enlaces de la portada a las páginas de producto */
+.guias__titulo { font-size: 22px; margin: 48px 0 18px; }
+.otros { display: flex; flex-wrap: wrap; gap: 12px; }
+.otros a { padding: 12px 20px; border: 1.5px solid #D9C9C3; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.otros a:hover { border-color: var(--rosa); }
