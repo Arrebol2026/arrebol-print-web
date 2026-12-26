@@ -57,7 +57,8 @@
   },
   {
     "nombre": "Flyers",
-    "descripcion": "Volantes para promociones, eventos y lanzamientos."
+    "descripcion": "Volantes para promociones, eventos y lanzamientos.",
+    "foto": "img/flyers.jpg"
   },
   {
     "nombre": "Merchandising",
