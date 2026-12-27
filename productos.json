@@ -45,11 +45,11 @@
     "nombre": "Tarjetas de presentación",
     "descripcion": "Tarjetas para presentar tu marca con buena impresión.",
     "fotos": [
-      "img/WhatsApp Image 2026-12-22 at 14.07.54.jpeg"
+      "img/tarjetas.jpg"
     ],
     "trabajos": [
       {
-        "foto": "img/WhatsApp Image 2026-12-22 at 14.07.54.jpeg",
+        "foto": "img/tarjetas.jpg",
         "titulo": "Tarjetas de presentación",
         "descripcion": "Con tu logo, servicios y datos de contacto."
       }
